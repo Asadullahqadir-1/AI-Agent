@@ -1,0 +1,8 @@
+body { font-family: Arial, Helvetica, sans-serif; background:#f6f8fa; color:#222 }
+.container { max-width: 900px; margin: 24px auto; padding: 12px }
+.card { background: white; padding: 12px; margin-bottom: 12px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08) }
+.row { display:flex; gap:12px }
+.col { flex:1 }
+.actions { margin-top:8px }
+textarea { width:100% }
+.output { background:#111; color:#0f0; padding:8px; border-radius:4px; min-height:80px }
