@@ -24,7 +24,7 @@ pip install -r Backend/requirements.txt
 2. Start the server:
 
 ```powershell
-python Backend/main.py
+python -m Backend.main
 ```
 
 The server will run on `http://127.0.0.1:8000` by default.

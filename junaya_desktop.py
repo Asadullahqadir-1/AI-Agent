@@ -38,16 +38,19 @@ class ServerManager(QProcess):
     def start_server(self, python_executable="python"):
         """Start the FastAPI server"""
         try:
-            # Check if main.py exists
-            if not os.path.exists("main.py"):
-                self.server_output.emit("ERROR: main.py not found. Please ensure the server file exists.")
+            # Check if the server exists
+            project = Path(__file__).resolve().parent
+            if not (project / "Backend" / "main.py").exists():
+                self.server_output.emit("ERROR: Backend/main.py not found. Please ensure the server file exists.")
                 return False
                 
             self.server_output.emit("Starting Junaya AI Server...")
             self.server_status.emit("starting")
             
             # Start the server process
-            self.start(python_executable, ["main.py"])
+            # The server uses relative imports, so it must be started as a module
+            self.setWorkingDirectory(str(project))
+            self.start(python_executable, ["-m", "Backend.main"])
             self.is_running = True
             self.server_status.emit("running")
             return True
