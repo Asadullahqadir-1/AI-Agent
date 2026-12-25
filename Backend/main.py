@@ -30,6 +30,14 @@ app.add_middleware(
 )
 
 
+def check_name(name: str) -> str:
+    try:
+        model_manager.local_path(name)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return name
+
+
 class InferenceRequest(BaseModel):
     model_name: str
     prompt: str
@@ -54,7 +62,7 @@ def list_models():
 
 @app.post("/models/download")
 def download_model(name: str):
-    success, info = model_manager.download_model(name)
+    success, info = model_manager.download_model(check_name(name))
     if not success:
         raise HTTPException(status_code=500, detail=info)
     return {"downloaded": info}
@@ -62,7 +70,7 @@ def download_model(name: str):
 
 @app.post("/models/load")
 def load_model(name: str):
-    success, info = model_manager.load_model(name)
+    success, info = model_manager.load_model(check_name(name))
     if not success:
         raise HTTPException(status_code=500, detail=info)
     return {"loaded": info}
@@ -106,7 +114,7 @@ def list_training_tasks():
 
 @app.get("/models/{name}/info")
 def model_info(name: str):
-    local = os.path.exists(os.path.join(MODEL_DIR, name))
+    local = os.path.exists(model_manager.local_path(check_name(name)))
     loaded = name in model_manager.loaded
     return {"name": name, "local": local, "loaded": loaded}
 

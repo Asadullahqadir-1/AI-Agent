@@ -24,6 +24,13 @@ class ModelManager:
             "GPT-2 Large": "gpt2-large",
         }
 
+    def local_path(self, name: str) -> str:
+        """Where a model is stored. Refuses names such as "../other" that point outside the models folder."""
+        path = os.path.abspath(os.path.join(self.models_dir, name))
+        if not path.startswith(self.models_dir + os.sep):
+            raise ValueError("Invalid model name")
+        return path
+
     def get_available_models(self) -> List[str]:
         return list(self.available.keys())
 
@@ -37,12 +44,12 @@ class ModelManager:
 
     def download_model(self, name: str) -> Tuple[bool, str]:
         """Download from Hugging Face to the models directory. Returns (success, info)."""
+        local_dir = self.local_path(name)
         try:
             repo_id = self.available.get(name, name)
             # Use snapshot_download when available to cache models
             from huggingface_hub import snapshot_download
 
-            local_dir = os.path.join(self.models_dir, name)
             snapshot_download(repo_id=repo_id, local_dir=local_dir, local_dir_use_symlinks=False)
             return True, local_dir
         except Exception as e:
@@ -51,9 +58,9 @@ class ModelManager:
 
     def load_model(self, name: str) -> Tuple[bool, str]:
         """Load a model into memory (tokenizer + model)."""
+        local_dir = self.local_path(name)
         try:
             from transformers import AutoTokenizer, AutoModelForCausalLM
-            local_dir = os.path.join(self.models_dir, name)
             if not os.path.exists(local_dir):
                 return False, f"Local model path not found: {local_dir}"
 
@@ -101,7 +108,7 @@ class ModelManager:
 
         # Auto-load model if available but not loaded
         if model_name not in self.loaded:
-            local_path = os.path.join(self.models_dir, model_name)
+            local_path = self.local_path(model_name)
             if os.path.exists(local_path):
                 ok, info = self.load_model(model_name)
                 if not ok:
