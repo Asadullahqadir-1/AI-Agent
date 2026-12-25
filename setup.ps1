@@ -270,7 +270,7 @@ $activationScript = @"
 # Junaya AI Platform Activation Script
 conda activate $envName
 echo "🚀 Junaya AI Platform environment activated!"
-echo "Run the application with: python xijwdx.py"
+echo "Run the application with: python junaya_desktop.py"
 "@
 
 $activationScript | Out-File -FilePath "activate_junaya.ps1" -Encoding UTF8
@@ -278,7 +278,7 @@ $activationScript | Out-File -FilePath "activate_junaya.ps1" -Encoding UTF8
 Write-Host "`n🎉 SETUP COMPLETED SUCCESSFULLY!" -ForegroundColor Green
 Write-Host "`n📝 NEXT STEPS:" -ForegroundColor Yellow
 Write-Host "   1. Activate the environment: conda activate $envName" -ForegroundColor White
-Write-Host "   2. Run the application: python xijwdx.py" -ForegroundColor White
+Write-Host "   2. Run the application: python junaya_desktop.py" -ForegroundColor White
 Write-Host "   3. Or use the activation script: .\activate_junaya.ps1" -ForegroundColor White
 Write-Host "`n💡 TROUBLESHOOTING:" -ForegroundColor Cyan
 Write-Host "   - If models failed to download, run the script again" -ForegroundColor White
